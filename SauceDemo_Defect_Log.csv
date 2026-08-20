@@ -1,0 +1,8 @@
+﻿Bug ID,Title,Module,Severity,Priority,Steps to Reproduce,Expected Result,Actual Result,Status
+BUG-001,Trailing space in username prevents login without clear trimming,Authentication,Medium,High,"1. Open login page
+2. Enter ""standard_user ""(with trailing space)",System trims whitespace or provides a clean input match,Generic login error prompt is returned,Open
+BUG-002,Problem user persona loads broken item thumbnail images,Inventory,Low,Medium,"1. Login with problem_user
+2. Inspect /inventory.html catalog images",All product images render correct thumbnail assets,Images load fallback broken URL sl-404.jpg,Open
+BUG-003,Checkout allows special characters without format validation in Zip Code,Checkout,Low,Low,"1. Add item to cart and proceed to checkout
+2. . In Zip/Postal Code enter $$$###@@
+3. Click Continue",Input validation blocks special characters for postal codes,System accepts input and proceeds to payment overview,Logged
