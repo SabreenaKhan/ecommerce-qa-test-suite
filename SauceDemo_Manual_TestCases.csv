@@ -1,0 +1,24 @@
+﻿Test case ID,Modules,Test scenario,Pre-conditions,Test steps,Test data,Expected Result,Actual result,Status
+TC_AUTH_01,Authentication,Verify successful login with valid credentials,User is on login page,"1. Enter valid username
+2. Enter valid password
+3. Click 'Login' button",username: standard_user password: secret_sauce,User redirects to /inventory.html and products list displays,Logged in and redirected to inventory,Pass
+TC_AUTH_02,Authentication,verify error message on locked out account,User is on login page,"1. Enter locked out username
+2. Enter valid password
+3. Click 'Login' button",username: locked_out_user password: secret_sauce,"Error prompt displays: ""Epic sadface: Sorry, this user has been locked out.""",Displayed locked out error prompt,Pass
+TC_AUTH_03,Authentication,verify validation on blank password submission,User is on login page,"1. Enter valid username
+2. Leave password empty
+3. Click 'Login' button",username: standard_user password: [EMPTY],"Error prompt displays: ""Epic sadface: Password is required""",Displayed password required error,Pass
+TC_CART_01,Cart,Verify item addition and cart counter badge,User is logged in on /inventory.html,"1. Click 'Add to Cart' on Sauce Labs Backpack
+2. observe cart badge counter",Product: Sauce Labs Backpack,Cart badge counter displays 1 and button changes to 'Remove',"Counter updated to 1, button changed",Pass
+TC_CART_02,Cart,Verify item removal from inventory page,Item is added to cart,"1. Click 'Remove' on Sauce Labs Backpack
+2. observe cart icon",Product: Sauce Labs Backpack,Badge counter disappears/resets to 0; button changes back to 'Add to cart',"Badge disappeared, button reverted",Pass
+TC_CHK_01,Checkout,Verify checkout error on blank First Name field,User has 1 item in cart and clicks 'Checkout',"1. Leave First Name Blank
+2. Enter valid last Name and Zip Code                3. Click continue","First Name: [EMPTY]
+Last name: Doe
+Postal: 226028","Form blocks progression; displays ""Error: First Name is required""",Error displayed as expected,Pass
+TC_CHK_02,Checkout,Verify complete end-to-end checkout purchase,User has items in cart and is on /checkout-step-one.html,"1. Enter shipping info  
+2.Click 'Continue'
+3.Review total sum
+4. Click 'Finish'","First Name: Sabreena
+Last name: Khan
+Postal: 226028","Page redirects to /checkout-complete.html with ""Thank you for your order!""",Redirected with success confirmation,Pass
